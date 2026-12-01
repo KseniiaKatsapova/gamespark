@@ -318,3 +318,9 @@ h1 { font-weight: 500; }
   font-family: inherit;
   font-size: 1rem;
 }
+.content {
+  background-image: url("../img/background.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
