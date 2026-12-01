@@ -289,3 +289,26 @@ h1 { font-weight: 500; }
 
 .detail-image { max-width: 320px; width: 100%; border: 1px solid var(--steel); }
 .profile-card { margin-bottom: 24px; padding: 12px 16px; border: 1px solid var(--frost-blue); background: #fff; max-width: 520px; }
+/* Teller links, sorteren rechts */
+.result-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.result-bar .result-count { margin: 0; }
+.sorteer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sorteer select {
+  padding: 6px 10px;
+  border: 1px solid var(--steel);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--oxford-blue);
+  font-family: inherit;
+  font-size: 1rem;
+}
