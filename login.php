@@ -10,7 +10,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
   if ($user && password_verify($_POST['password'], $user['password'])) {
     session_regenerate_id(true);
-    $_SESSION['name'] = $user['name']; 
+    $_SESSION['user_id']  = $user['id'];
+    $_SESSION['username'] = $user['username'];
+    $_SESSION['name'] = $user['name'];
     $_SESSION['role'] = $user['role'];
     header('Location: /index.php');
     exit;

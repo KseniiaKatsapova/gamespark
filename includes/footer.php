@@ -2,7 +2,7 @@
 
   <footer class="site-footer">
     <span>© GameSpark</span>
-    <a href="#">Contact</a>
+    <a href="/contact.php">Contact</a>
   </footer>
 
 </div>
