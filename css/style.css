@@ -3,6 +3,7 @@
   --moonlight: #F0ECD0;
   --frost-blue: #8BA3C5;
   --steel: #495B7D;
+  --radius: 14px;
   --storm: #23354D;
   --oxford-blue: #02122F;
 }
@@ -87,8 +88,11 @@ h1, strong, .btn { font-weight: normal; }
   border-bottom: 1px solid var(--frost-blue);
 }
 .thumb {
-  width: 56px;
-  height: 56px;
+  position: relative;
+  border-radius: var(--radius);
+  width: 120px;
+  height: 170px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,7 +100,26 @@ h1, strong, .btn { font-weight: normal; }
   border: 1px solid var(--steel);
   font-size: 0.8rem;
   overflow: hidden;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
 }
+
+.thumb:hover {
+  z-index: 2;
+  box-shadow: 0 14px 28px rgba(2, 18, 47, 0.45);
+}
+
+/* the shiny light that follows the mouse */
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.4), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+.thumb:hover::after { opacity: 1; }
+
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 .game-info { flex: 1; display: flex; flex-direction: column; }
