@@ -140,7 +140,7 @@ $statuses  = game_statuses();
 </div>
 
 <?php if ($role === 'bezoeker'): ?>
-  <p class="note">Bezoeker: alleen bekijken. Geen knoppen voor toevoegen, bewerken of verwijderen.</p>
+
 <?php endif; ?>
 
 <?php require 'includes/footer.php'; ?>
