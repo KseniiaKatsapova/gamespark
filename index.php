@@ -55,9 +55,9 @@ $statuses  = game_statuses();
       <a href="/create.php" class="btn"><i class="ti ti-plus" aria-hidden="true"></i> Nieuwe game</a>
     <?php endif; ?>
 
-    <label class="zoek">
+      <label class="zoek">
       <i class="ti ti-search" aria-hidden="true"></i>
-      <input type="text" name="zoeken" placeholder="Zoek op titel of verhaal" value="<?= e($zoeken) ?>">
+      <input type="text" name="zoeken" id="live-search" autocomplete="off" placeholder="Zoek op titel of verhaal" value="<?= e($zoeken) ?>">
     </label>
   </div>
 
