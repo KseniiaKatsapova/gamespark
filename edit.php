@@ -12,7 +12,7 @@ $game = $stmt->fetch(PDO::FETCH_ASSOC);
 $errors = [];
 
 if ($game && $_SERVER['REQUEST_METHOD'] === 'POST') {
-  [$game, $errors] = read_game_input($game['image']);
+    [$game, $errors] = read_game_input($pdo, $game['image'], $id);
 
   if (!$errors) {
     $stmt = $pdo->prepare("UPDATE games SET title = ?, release_year = ?, platform = ?, genre = ?,

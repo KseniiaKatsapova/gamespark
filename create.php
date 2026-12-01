@@ -8,7 +8,7 @@ $game = ['title' => '', 'release_year' => '', 'platform' => '', 'genre' => '',
          'status' => '', 'rating' => null, 'story' => null, 'image' => null];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-  [$game, $errors] = read_game_input();
+    [$game, $errors] = read_game_input($pdo);
 
   if (!$errors) {
     $stmt = $pdo->prepare("INSERT INTO games (title, release_year, platform, genre, status, rating, story, image)
