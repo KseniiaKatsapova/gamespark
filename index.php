@@ -32,42 +32,53 @@ $statuses  = ['uitgespeeld' => 'Uitgespeeld', 'speelt nu' => 'Speelt nu', 'wishl
 ?>
 
 <h1>Overzicht</h1>
-<?php if ($role === 'admin'): ?>
-  <a href="/create.php" class="btn">+ Nieuwe game</a>
-<?php endif; ?>
 
-<form method="get" class="filters">
-  <input type="text" name="zoeken" placeholder="Zoeken" value="<?= e($zoeken) ?>">
+<form method="get">
+  <div class="top-row">
+    <?php if ($role === 'admin'): ?>
+      <a href="/create.php" class="btn"><i class="ti ti-plus" aria-hidden="true"></i> Nieuwe game</a>
+    <?php endif; ?>
 
-  <select name="platform">
-    <option value="">Platform</option>
-    <?php foreach ($platforms as $p): ?>
-      <option value="<?= e($p) ?>" <?= $platform === $p ? 'selected' : '' ?>><?= e($p) ?></option>
-    <?php endforeach; ?>
-  </select>
+    <label class="zoek">
+      <i class="ti ti-search" aria-hidden="true"></i>
+      <input type="text" name="zoeken" placeholder="Zoeken" value="<?= e($zoeken) ?>">
+    </label>
+  </div>
 
-  <select name="genre">
-    <option value="">Genre</option>
-    <?php foreach ($genres as $g): ?>
-      <option value="<?= e($g) ?>" <?= $genre === $g ? 'selected' : '' ?>><?= e($g) ?></option>
-    <?php endforeach; ?>
-  </select>
+  <hr class="scheiding">
 
-  <select name="status">
-    <option value="">Status</option>
-    <?php foreach ($statuses as $value => $label): ?>
-      <option value="<?= e($value) ?>" <?= $status === $value ? 'selected' : '' ?>><?= e($label) ?></option>
-    <?php endforeach; ?>
-  </select>
+  <div class="filters">
+    <select name="platform">
+      <option value="">Platform</option>
+      <?php foreach ($platforms as $p): ?>
+        <option value="<?= e($p) ?>" <?= $platform === $p ? 'selected' : '' ?>><?= e($p) ?></option>
+      <?php endforeach; ?>
+    </select>
 
-  <select name="rating">
-    <option value="">Rating</option>
-    <?php for ($i = 1; $i <= 5; $i++): ?>
-      <option value="<?= $i ?>" <?= $rating == $i ? 'selected' : '' ?>><?= $i ?>+ sterren</option>
-    <?php endfor; ?>
-  </select>
+    <select name="genre">
+      <option value="">Genre</option>
+      <?php foreach ($genres as $g): ?>
+        <option value="<?= e($g) ?>" <?= $genre === $g ? 'selected' : '' ?>><?= e($g) ?></option>
+      <?php endforeach; ?>
+    </select>
 
-  <button type="submit" class="btn">Filter</button>
+    <select name="status">
+      <option value="">Status</option>
+      <?php foreach ($statuses as $value => $label): ?>
+        <option value="<?= e($value) ?>" <?= $status === $value ? 'selected' : '' ?>><?= e($label) ?></option>
+      <?php endforeach; ?>
+    </select>
+
+    <select name="rating">
+      <option value="">Rating</option>
+      <?php for ($i = 1; $i <= 5; $i++): ?>
+        <option value="<?= $i ?>" <?= $rating == $i ? 'selected' : '' ?>><?= $i ?>+ sterren</option>
+      <?php endfor; ?>
+    </select>
+
+    <button type="submit" class="btn">Filter</button>
+    <a href="/index.php" class="btn btn-reset">Reset</a>
+  </div>
 </form>
 
 <div class="game-list">

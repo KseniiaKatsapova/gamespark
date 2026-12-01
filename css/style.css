@@ -1,24 +1,22 @@
-/* Style guide colors */
 :root {
-  --moonlight: #F0ECD0;
-  --frost-blue: #8BA3C5;
-  --steel: #495B7D;
+  --moonlight: #EEF0FB;
+  --frost-blue: #22D3EE;
+  --steel: #4F46E5;
   --radius: 14px;
-  --storm: #23354D;
-  --oxford-blue: #02122F;
+  --storm: #1E1B4B;
+  --oxford-blue: #0B0B1E;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Share Tech', sans-serif;
+  font-family: 'Josefin Sans', sans-serif;
   background: var(--moonlight);
   color: var(--oxford-blue);
 }
 
-/* Share Tech only has one weight, so don't fake bold */
-h1, strong, .btn { font-weight: normal; }
+h1 { font-weight: 500; }
 
 /* Page layout: header on top, sidebar + content, footer at bottom */
 .page {
@@ -34,10 +32,14 @@ h1, strong, .btn { font-weight: normal; }
   display: flex;
   justify-content: space-between;
   padding: 16px 24px;
-  background: var(--oxford-blue);
+  background: #15243A;
   color: var(--moonlight);
   font-size: 1.2rem;
 }
+.site-header img {
+  height: 70px;
+}
+.site-header a { color: var(--moonlight); }
 
 .sidebar {
   display: flex;
@@ -49,7 +51,26 @@ h1, strong, .btn { font-weight: normal; }
 }
 .sidebar a { color: var(--moonlight); }
 .sidebar a.active { text-decoration: underline; }
-.sidebar-bottom { border-top: 1px solid var(--steel); padding-top: 12px; }
+
+/* Sidebar links (met iconen) */
+.sidebar-links { display: flex; flex-direction: column; gap: 12px; }
+.sidebar-links a,
+.sidebar-bottom a,
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar i { font-size: 1.3rem; }
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--steel);
+  padding-top: 12px;
+}
+.sidebar-user { color: var(--moonlight); }
 
 .content {
   padding: 24px 32px;
@@ -67,21 +88,97 @@ h1, strong, .btn { font-weight: normal; }
 }
 .site-footer a { color: var(--frost-blue); }
 
-/* Filter bar */
-.filters {
+/* Bovenste rij: knop links, zoeken rechts */
+.top-row {
   display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.top-row .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoek {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  width: 260px;
+  max-width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--steel);
+  border-radius: 4px;
+  background: #fff;
+}
+.zoek input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--oxford-blue);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* Scheidingslijn, zoals boven Uitloggen */
+.scheiding {
+  border: none;
+  border-top: 1px solid var(--steel);
+  margin: 20px 0;
+}
+
+/* Filters: 3 kolommen, 2 rijen (vult per kolom) */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
   gap: 12px;
+  max-width: 720px;
   margin-bottom: 24px;
 }
-.filters input,
 .filters select {
-  flex: 1;
+  width: 100%;
   padding: 10px;
   border: 1px solid var(--steel);
   border-radius: 4px;
   background: #fff;
   color: var(--oxford-blue);
   font-family: inherit;
+  font-size: 1rem;
+}
+.filters .btn {
+  width: 100%;
+  text-align: center;
+  padding: 10px;
+}
+
+/* Reset-knop: lichter, zodat Filter opvalt */
+.btn-reset {
+  background: transparent;
+  color: var(--steel);
+  border-color: var(--steel);
+}
+.btn-reset:hover {
+  background: var(--frost-blue);
+  color: var(--oxford-blue);
+}
+
+/* Op smalle schermen: 2 kolommen, per rij */
+@media (max-width: 700px) {
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+  .top-row {
+    flex-wrap: wrap;
+  }
 }
 
 /* Game rows */
@@ -128,7 +225,7 @@ h1, strong, .btn { font-weight: normal; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
 
 .game-info { flex: 1; display: flex; flex-direction: column; }
-.game-info strong { font-size: 1.15rem; }
+.game-info strong { font-size: 1.15rem; font-weight: 600; }
 
 .pill {
   padding: 4px 12px;
@@ -147,6 +244,7 @@ h1, strong, .btn { font-weight: normal; }
   color: var(--moonlight);
   font-family: inherit;
   font-size: 1rem;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
@@ -159,14 +257,6 @@ h1, strong, .btn { font-weight: normal; }
   border: 1px dashed var(--steel);
   font-size: 0.85rem;
 }
-.site-header img {
-  height: 70px;
-}   
-.site-header a { color: var(--moonlight); }
-
-
-/* Sidebar links */
-.sidebar-links { display: flex; flex-direction: column; gap: 12px; }
 
 /* Forms (create, edit, profile, contact) */
 .form { display: flex; flex-direction: column; gap: 16px; max-width: 520px; }
