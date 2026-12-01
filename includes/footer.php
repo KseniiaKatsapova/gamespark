@@ -3,9 +3,8 @@
   <footer class="site-footer">
     <span>© GameSpark</span>
     <a href="/contact.php">Contact</a>
-    </footer>
+  </footer>
 
 </div>
-<script src="/js/tilt.js"></script>
 </body>
 </html>

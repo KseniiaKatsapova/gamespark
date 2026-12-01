@@ -45,10 +45,17 @@ function game_genres() {
 function game_statuses() {
   return ['uitgespeeld' => 'Uitgespeeld', 'speelt nu' => 'Speelt nu', 'wishlist' => 'Wishlist'];
 }
+// Is there already a game with this title?
+// $ignore_id is the game we are editing, so a game doesn't count as a duplicate of itself.
+function game_exists($pdo, $title, $ignore_id = 0) {
+  $stmt = $pdo->prepare("SELECT COUNT(*) FROM games WHERE LOWER(title) = LOWER(?) AND id != ?");
+  $stmt->execute([$title, $ignore_id]);
+  return $stmt->fetchColumn() > 0;
+}
 
 // Read + check the game form. Returns [$game, $errors].
 // $game has the same keys as the columns in the games table.
-function read_game_input($current_image = null) {
+function read_game_input($pdo, $current_image = null, $ignore_id = 0) {
   $errors = [];
 
   $title    = trim($_POST['title'] ?? '');
@@ -61,6 +68,7 @@ function read_game_input($current_image = null) {
   $platforms = array_values(array_intersect(game_platforms(), (array)($_POST['platform'] ?? [])));
 
   if ($title === '' || mb_strlen($title) > 100) $errors[] = 'Vul een titel in (max. 100 tekens).';
+    if ($title !== '' && game_exists($pdo, $title, $ignore_id)) $errors[] = 'Deze game bestaat al.';
   if (!ctype_digit($year) || $year < 1970 || $year > 2100) $errors[] = 'Vul een geldig jaar in.';
   if (empty($platforms)) $errors[] = 'Kies minstens één platform.';
   if (!in_array($genre, game_genres(), true)) $errors[] = 'Kies een genre.';
