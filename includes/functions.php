@@ -73,7 +73,9 @@ function read_game_input($pdo, $current_image = null, $ignore_id = 0) {
   if (empty($platforms)) $errors[] = 'Kies minstens één platform.';
   if (!in_array($genre, game_genres(), true)) $errors[] = 'Kies een genre.';
   if (!array_key_exists($status, game_statuses())) $errors[] = 'Kies een status.';
-  if ($rating !== '' && !in_array((int)$rating, [1, 2, 3, 4, 5], true)) $errors[] = 'Rating moet 1 t/m 5 zijn.';
+  if ($rating !== '' && !in_array($rating, ['1', '2', '3', '4', '5'], true)) {
+    $errors[] = 'Rating moet 1 t/m 5 zijn.';
+}
 
   // optional image upload
   $image = $current_image;

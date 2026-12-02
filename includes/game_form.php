@@ -46,14 +46,15 @@ $chosenPlatforms = $game['platform'] === '' ? [] : explode(', ', $game['platform
     </select>
   </label>
 
-  <label>Rating
-    <select name="rating">
-      <option value="">Geen rating</option>
-      <?php for ($i = 1; $i <= 5; $i++): ?>
-        <option value="<?= $i ?>" <?= (string)$game['rating'] === (string)$i ? 'selected' : '' ?>><?= $i ?> <?= $i === 1 ? 'ster' : 'sterren' ?></option>
-      <?php endfor; ?>
-    </select>
-  </label>
+<label>Rating</label>
+<div class="star-rating" id="starRating" data-current="<?= (int)($game['rating'] ?? 0) ?>">
+  <button type="button" class="star" data-value="1" aria-label="1 ster">★</button>
+  <button type="button" class="star" data-value="2" aria-label="2 sterren">★</button>
+  <button type="button" class="star" data-value="3" aria-label="3 sterren">★</button>
+  <button type="button" class="star" data-value="4" aria-label="4 sterren">★</button>
+  <button type="button" class="star" data-value="5" aria-label="5 sterren">★</button>
+</div>
+<input type="hidden" name="rating" id="ratingInput" value="<?= e($game['rating'] ?? '') ?>">
 
   <label>Verhaal
     <textarea name="story" rows="6"><?= e($game['story']) ?></textarea>

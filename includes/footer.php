@@ -7,6 +7,7 @@
 
 </div>
 <script src="/js/tilt.js"></script>
+<script src="/js/stars.js"></script>
 <script src="/js/live-search.js"></script>
 </body>
 </html>
