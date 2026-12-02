@@ -11,7 +11,7 @@ $game = $stmt->fetch(PDO::FETCH_ASSOC);
 $statuses = game_statuses();
 ?>
 
-<p><a href="/index.php" class="btn btn-reset">← Terug naar overzicht</a></p>
+<p class="back-row"><a href="/index.php" class="btn btn-reset">← Terug naar overzicht</a></p>
 
 <?php if (!$game): ?>
   <p>Game niet gevonden.</p>

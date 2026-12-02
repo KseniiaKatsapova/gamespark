@@ -389,3 +389,15 @@ h1 { font-weight: 500; }
   pointer-events: none;
   z-index: 9999;
 }
+.game-detail img {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.6),
+              0 0 50px rgba(79, 70, 229, 0.35);
+}
+.game-detail > div {
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.5),
+              0 0 50px rgba(79, 70, 229, 0.3);
+}
+
+.back-row {
+  margin: -8px 0 24px;
+}
