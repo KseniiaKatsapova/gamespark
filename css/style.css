@@ -328,13 +328,21 @@ h1 { font-weight: 500; }
 .game-detail {
   display: flex;
   gap: 24px;
-  flex-wrap: wrap;
+  align-items: flex-start;
 }
 .game-detail img {
   width: 280px;
-  max-width: 100%;
+  flex-shrink: 0;
   border-radius: var(--radius);
   border: 1px solid var(--steel);
+}
+.game-detail > div {
+  flex: 1;
+  min-width: 0;
+  max-width: 640px;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 16px 20px;
+  border-radius: var(--radius);
 }
 .center-box {
   max-width: 420px;
