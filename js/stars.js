@@ -1,37 +1,41 @@
-const stars = document.querySelectorAll('#starRating .star');
-const ratingInput = document.getElementById('ratingInput');
-let current = 0; // the rating that is currently chosen
+const container = document.getElementById('starRating');
 
-// Light up the first `count` stars
-function paint(count) {
+// Only run on pages that have the stars (other pages load this file too)
+if (container) {
+  const stars = container.querySelectorAll('.star');
+  const ratingInput = document.getElementById('ratingInput');
+  let current = Number(container.dataset.current) || 0;
+
+  // Light up the first `count` stars
+  function paint(count) {
+    stars.forEach(star => {
+      star.classList.toggle('filled', Number(star.dataset.value) <= count);
+    });
+  }
+
   stars.forEach(star => {
-    star.classList.toggle('filled', Number(star.dataset.value) <= count);
-  });
-}
+    // Hover: preview this rating
+    star.addEventListener('mouseenter', () => {
+      paint(Number(star.dataset.value));
+    });
 
-stars.forEach(star => {
-  // Hovering: preview the rating
-  star.addEventListener('mouseenter', () => {
-    paint(Number(star.dataset.value));
-  });
-
-  // Clicking: choose the rating
-  star.addEventListener('click', () => {
-     console.log('click works');
-    const value = Number(star.dataset.value);
-   ratingInput.value = current === 0 ? '' : current;
-    ratingInput.value = current;
-    paint(current);
-    if (current > 0) {
+    // Click: choose this rating
+    star.addEventListener('click', () => {
+      current = Number(star.dataset.value);
+      ratingInput.value = current;
+      paint(current);
       confetti(star);
-    }
+    });
   });
-});
 
-// Mouse leaves the stars: go back to the chosen rating
-document.getElementById('starRating').addEventListener('mouseleave', () => {
+  // Mouse leaves the row: go back to the chosen rating
+  container.addEventListener('mouseleave', () => {
+    paint(current);
+  });
+
+  // On page load: show the saved rating (used by edit.php)
   paint(current);
-});
+}
 
 const golds = ['#f5b301', '#ffd700', '#ffcc33', '#e6a800'];
 
@@ -60,11 +64,7 @@ function confetti(origin) {
         { transform: `translate(${dx}px, ${dy}px) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.6 },
         { transform: `translate(${dx}px, ${dy + 120}px) rotate(${spin}deg)`, opacity: 0 }
       ],
-      { duration: 900 + Math.random() * 400, easing: 'ease-out' }
+      { duration: 1500, easing: 'ease-out' }
     ).onfinish = () => piece.remove();
   }
 }
-// On page load: show the rating that was already saved (used by edit.php)
-const container = document.getElementById('starRating');
-current = Number(container.dataset.current) || 0;
-paint(current);

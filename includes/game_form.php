@@ -44,9 +44,7 @@ $chosenPlatforms = $game['platform'] === '' ? [] : explode(', ', $game['platform
         <option value="<?= e($value) ?>" <?= $game['status'] === $value ? 'selected' : '' ?>><?= e($label) ?></option>
       <?php endforeach; ?>
     </select>
-  </label>
-
-<label>Rating</label>
+    <label>Rating</label>
 <div class="star-rating" id="starRating" data-current="<?= (int)($game['rating'] ?? 0) ?>">
   <button type="button" class="star" data-value="1" aria-label="1 ster">★</button>
   <button type="button" class="star" data-value="2" aria-label="2 sterren">★</button>
@@ -55,7 +53,7 @@ $chosenPlatforms = $game['platform'] === '' ? [] : explode(', ', $game['platform
   <button type="button" class="star" data-value="5" aria-label="5 sterren">★</button>
 </div>
 <input type="hidden" name="rating" id="ratingInput" value="<?= e($game['rating'] ?? '') ?>">
-
+  </label>
   <label>Verhaal
     <textarea name="story" rows="6"><?= e($game['story']) ?></textarea>
   </label>
